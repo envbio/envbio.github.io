@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEBT Lab homepage</title>
+<meta name="claude:search" content="Homepage for AEBT Lab (Applied Environmental Biotechnology Lab), Department of Environmental Engineering, Incheon National University. A lab website in English with a dark green banner showing digital PCR partitions whose positive wells form a DNA double helix, a virus and a water drop in turn, the lab name set in a serif face, and tabs for Home, Research, Member, Publication, Alumni and Contact; each tab opens its own page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+/* 디자인 계획 (A·B 병합안): 연구 비주얼형. 짙은 솔잎색 첫 화면에 dPCR 파티션 그림 하나를 주인공으로 두고, 나머지는 밝은 바탕에 가는 선 격자로 조용하게. 왼쪽 정렬. */
+:root{
+  color-scheme: light;
+  --pine:#0b3a2d;       /* 첫 화면·하단 띠 */
+  --paper:#f3f6f1;      /* 바탕 */
+  --ink:#11241b;        /* 본문 글자 */
+  --muted:#55665c;      /* 보조 글자 */
+  --teal:#0b7a57;       /* 연구실 로고의 청록 */
+  --lime:#bfe86f;       /* 표적 양성 파티션 */
+  --amber:#f1b84a;      /* 지표 양성 파티션 */
+  --line:#d4ddd3;
+  --f-body:"Pretendard Variable",Pretendard,"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-display:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Georgia,serif;   /* 연구실 이름에 쓰는 명조 (A안에서 가져옴) */
+  --wrap:1160px;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+img{max-width:100%}
+h1,h2,h3,h4{margin:0;line-height:1.3;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* 머리: 대학 · 연구실 · 메뉴 */
+.top{position:sticky;top:0;z-index:10;background:var(--pine);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.ids{display:flex;align-items:center;gap:14px}
+.univ-id{display:flex;align-items:center;color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.25}
+.univ-id img{height:30px;width:auto;display:block;background:#fff;padding:3px 6px;border-radius:4px}
+.univ-id small{display:block;font-weight:400;font-size:11.5px;opacity:.75}
+.ids i{width:1px;height:28px;background:rgba(255,255,255,.3)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand img{width:40px;height:40px;background:#fff;border-radius:50%;padding:2px;display:block}
+.brand b{font-family:var(--f-display);font-weight:700;font-size:20px;line-height:1}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:6px 12px;border-radius:99px}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.nav a[aria-current="true"]{background:var(--lime);color:var(--pine)}
+
+/* 첫 화면: 큰 배너 */
+.hero{background-color:var(--pine);background-size:cover;background-position:center;color:#fff;padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(32px,4.8vw,56px);line-height:1.2;letter-spacing:-.01em}
+.hero .b-dept{margin-top:18px;font-size:15.5px;color:rgba(255,255,255,.72)}
+.hero.has-img .wrap{grid-template-columns:minmax(0,1fr);min-height:340px}
+.hero.has-img .plate{display:none}
+.btn{display:inline-block;padding:11px 20px;border-radius:99px;font-weight:600;text-decoration:none;font-size:15.5px;white-space:nowrap}
+.btn.solid{background:var(--lime);color:var(--pine)}
+.btn:hover{filter:brightness(1.08)}
+.plate{margin:0}
+.plate .frame{aspect-ratio:10/9;border-radius:14px;background:#072a21;border:1px solid rgba(255,255,255,.14);padding:14px;position:relative}
+.plate canvas{width:100%;height:100%;display:block}
+
+/* 섹션 공통 */
+.sec{padding:72px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head h2{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.01em}
+.sec-head span{font-family:var(--f-display);font-weight:600;font-size:18px;color:var(--teal)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;background:#e3ecdf;color:#2d4a3b;white-space:nowrap}
+.sample{font-size:11.5px;font-weight:700;color:#7a4e00;background:#ffe9b8;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+
+/* 연구 분야: 가는 선으로 나눈 격자 */
+.areas{border-top:2px solid var(--ink)}
+.area{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:44px 0;border-bottom:1px solid var(--line)}
+.area-text{position:sticky;top:92px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.area-text svg{width:48px;height:48px;color:var(--teal)}
+.area h3{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.area .desc{font-size:15.5px;color:#33473c;line-height:1.7}
+.area .points{margin-top:4px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+.area .points li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.55}
+.area .points li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.figs{display:grid;gap:18px;align-content:start}
+.figs .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fig{margin:0}
+.fig button{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in}
+.fig button:hover{border-color:var(--teal)}
+.fig img{display:block;width:100%;height:auto}
+.more .fig img{aspect-ratio:4/3;object-fit:contain}
+.fig figcaption{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(7,32,25,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 20px 24px;cursor:zoom-out}
+.lightbox img{max-width:min(1400px,100%);max-height:calc(100% - 70px);object-fit:contain;background:#fff;border-radius:8px;padding:12px}
+.lightbox p{color:#fff;font-size:14.5px;max-width:60em;text-align:center}
+.lightbox .lb-close{position:absolute;top:14px;right:18px;border:0;background:var(--lime);color:var(--pine);font-weight:700;font-size:15px;padding:8px 16px;border-radius:99px;cursor:pointer}
+
+
+/* 구성원 */
+.avatar{background:#dfe9da;color:var(--teal);display:grid;place-items:center;font-weight:800;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.pi{display:grid;grid-template-columns:132px minmax(0,1fr);gap:28px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+.pi .avatar{width:132px;height:160px;border-radius:10px;font-size:44px}
+.pi h3{font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.pi h3 small{font-family:var(--f-display);font-weight:600;font-size:18px;color:var(--teal);margin-left:10px}
+.pi .role{color:var(--muted);margin-top:2px;font-size:15px}
+.pi .reach{margin:8px 0 10px;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px}
+.cv{margin-top:16px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:14px 32px}
+.cv h4{font-size:13.5px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.cv li{font-size:14px;line-height:1.55;padding:1px 0}
+.cv .wide{grid-column:1/-1}
+.groups{margin-top:40px;display:grid;gap:28px}
+.group{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding-top:20px}
+.group h3{font-size:17px;font-weight:700}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 28px}
+.person{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.person .avatar{width:52px;height:52px;border-radius:50%;font-size:19px}
+.person b{font-weight:700}
+.person span{display:block;font-size:14px;color:var(--muted);line-height:1.5}
+.person span.sample{display:inline-block;font-size:11.5px;line-height:1.4}
+
+/* 논문 */
+.pubs li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.pubs li:first-child{border-top:2px solid var(--ink)}
+.pubs .y{font-weight:800;font-size:18px;color:var(--teal);font-variant-numeric:tabular-nums}
+.pubs .t{font-weight:700;font-size:16.5px;line-height:1.5;display:block;max-width:46em}
+.pubs .m{font-size:14.5px;color:var(--muted);display:block;margin-top:2px}
+.note{font-size:13.5px;color:var(--muted);margin-top:16px}
+
+/* 갤러리 · 졸업생 */
+.alumni-group+.alumni-group{margin-top:44px}
+.alumni-group h3{font-size:21px;font-weight:800;margin-bottom:14px}
+.alumni-group h3 span{font-size:15px;font-weight:600;color:var(--teal);margin-left:10px}
+.alumni{width:100%;min-width:480px;border-collapse:collapse;font-size:15.5px;table-layout:fixed}
+.alumni th:nth-child(1){width:32%}
+.alumni th{text-align:left;font-weight:700;color:var(--teal);font-size:13.5px;padding:0 16px 10px 0;border-bottom:2px solid var(--ink)}
+.alumni td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+
+/* 첫 화면 아래: 소식 · 연락처 · 모집 · 갤러리 미리보기 */
+.home-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}
+.home-grid .sec-head{margin-bottom:14px}
+.sec-head .more{margin-left:auto;font-size:14.5px;font-weight:600}
+.news li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.news li:first-child{border-top:2px solid var(--ink)}
+.news time{color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums}
+.news b{font-weight:700}
+.news p{font-size:14.5px;color:var(--muted)}
+.home-contact{margin:0;display:grid;grid-template-columns:4.5em minmax(0,1fr);font-size:15px;border-top:2px solid var(--ink)}
+.home-contact dt,.home-contact dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.home-contact dt{color:var(--muted)}
+.home-contact small{display:block;font-size:13.5px;color:var(--muted)}
+
+/* 연락처 */
+.foot{padding:24px 0 32px;border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}
+.contact-grid .who{display:flex;gap:16px;align-items:center}
+.contact-grid .who img{width:72px;height:72px}
+.contact-grid .who b{font-family:var(--f-display);font-size:20px;display:block;line-height:1.25}
+.contact-grid .who span{font-size:14px;color:var(--muted)}
+.contact-grid dl{margin:0;display:grid;grid-template-columns:4.5em minmax(0,1fr);font-size:15px}
+.contact-grid dt,.contact-grid dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.contact-grid dt{color:var(--muted)}
+.contact-grid dd small{display:block;font-size:13.5px;color:var(--muted)}
+.copy{font-size:13px;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero .wrap,.home-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .area{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 0}
+  .area-text{position:static}
+  .pi{grid-template-columns:minmax(0,1fr);padding:22px}
+  .cv{grid-template-columns:minmax(0,1fr)}
+  .group{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sec{padding:52px 0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .figs .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pubs li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ids i,.univ-id small{display:none}
+  .nav{margin-left:-12px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="ids">
+    <a class="univ-id" id="univ-id" href="https://www.inu.ac.kr" target="_blank" rel="noopener" hidden></a>
+    <i aria-hidden="true" id="univ-sep" hidden></i>
+    <a class="brand" id="brand" href="#home"></a>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#research">Research</a>
+    <a href="#member">Member</a>
+    <a href="#publication">Publication</a>
+    <a href="#alumni">Alumni</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <section class="hero" id="banner" data-page="home"><div class="wrap">
+    <div>
+      <h1 id="b-name" lang="en"></h1>
+      <p class="b-dept" id="b-dept"></p>
+    </div>
+    <figure class="plate">
+      <div class="frame"><canvas id="plate" role="img" aria-label="Conceptual picture of digital PCR partitions: a grid of thousands of small reaction wells, whose positive wells form pictures that change in turn: a DNA double helix, a virus particle, and a water drop."></canvas></div>
+    </figure>
+  </div></section>
+
+  <section class="sec" data-page="home"><div class="wrap home-grid">
+    <div>
+      <div class="sec-head"><h2 lang="en">News</h2></div>
+      <ul class="news" id="news-list"></ul>
+    </div>
+    <div>
+      <div class="sec-head"><h2 lang="en">Contact</h2></div>
+      <dl class="home-contact" id="home-contact"></dl>
+    </div>
+  </div></section>
+
+  <section class="sec" data-page="research"><div class="wrap">
+    <div class="sec-head"><h2>Research</h2></div>
+    <div class="areas" id="research-list"></div>
+  </div></section>
+
+  <section class="sec" data-page="member"><div class="wrap">
+    <div class="sec-head"><h2>Member</h2></div>
+    <div class="pi" id="pi"></div>
+    <div class="groups" id="members"></div>
+  </div></section>
+
+  <section class="sec" data-page="publication"><div class="wrap">
+    <div class="sec-head"><h2>Publication</h2></div>
+    <ul class="pubs" id="pubs"></ul>
+  </div></section>
+
+  <section class="sec" data-page="alumni"><div class="wrap">
+    <div class="sec-head"><h2>Alumni</h2></div>
+    <div id="alumni-list"></div>
+  </div></section>
+
+  <section class="sec" data-page="contact"><div class="wrap">
+    <div class="sec-head"><h2>Contact</h2></div>
+    <div class="contact-grid"><div class="who" id="who"></div><dl id="contact-dl"></dl></div>
+  </div></section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure" hidden>
+  <button class="lb-close" id="lb-close" type="button">Close</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</div>
+
+<footer class="foot"><div class="wrap"><p class="copy" id="copy"></p></div></footer>
+
+<script>
+/* 연구실 로고 이미지(파일 안에 넣어 둔 데이터). 내용 수정은 아래 SITE 블록에서 합니다. */
+const LAB_LOGO = "data:image/png;base64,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";
+
+/* ==========================================================================
+   ✏️  홈페이지 내용은 이 블록(SITE)만 고치면 됩니다. (화면에 나오는 글은 모두 영어)
+
+   · 따옴표(" ") 안의 글자만 바꾸세요. 줄 끝 쉼표(,)와 괄호는 그대로 둡니다.
+   · 목록(연구 분야·구성원·졸업생·논문·소식)은 { ... } 한 덩어리가 항목 하나입니다.
+     덩어리를 복사해 붙이면 항목이 늘고, 지우면 줄어듭니다.
+   · 이미지 칸(logo, photo, image, src)은 파일 경로("images/pi.jpg")를 적습니다.
+     비워 두면("") 로고 자리는 숨겨지고, 사진 자리는 이름 첫 글자나 빈 칸으로 나옵니다.
+   · sample: true 가 붙은 항목은 화면에 "Sample" 표시가 붙습니다.
+     실제 내용으로 바꾼 뒤 sample 줄을 지우세요.
+   ========================================================================== */
+const SITE = {
+
+  /* ── 대학·학과 ───────────────────────────────────────────────────── */
+  univ: {
+    nameEn: "Incheon National University",
+    deptEn: "Department of Environmental Engineering",
+    affiliation: "Department of Environmental Engineering, Incheon National University",
+    deptUrl: "https://et.inu.ac.kr/et/index.do",
+    logo: ""            // 인천대학교 공식 로고 파일 경로. 예: "images/inu-logo.png". 넣으면 맨 위 AEBT Lab 왼쪽에 나옵니다.
+  },
+
+  /* ── 연구실 이름·로고 ────────────────────────────────────────────── */
+  lab: {
+    short: "AEBT Lab",
+    nameEn: "Applied Environmental Biotechnology Lab",
+    logo: LAB_LOGO      // 연구실 로고. 파일로 바꾸려면 "images/aebt-logo.png"
+  },
+
+  /* ── 첫 화면 (Home 탭의 큰 배너) ───────────────────────────────── */
+  hero: {
+    image: "",          // 배너에 깔 큰 사진. 예: "images/main.jpg". 비워 두면 아래 점 그림이 나옵니다.
+    patterns: ["helix", "virus", "drop"],   // 배너 오른쪽 dPCR 점 그림. 적은 순서대로 자동으로 바뀝니다.
+                                            // "helix"(DNA 이중나선) · "virus"(바이러스) · "drop"(물방울) · "random"(무작위). 하나만 적으면 고정됩니다.
+    seconds: 6          // 그림 하나가 머무는 시간(초)
+  },
+
+  /* ── 연구 분야 (Research 탭) ─────────────────────────────────────────
+     icon: virus · vision · energy · wbe · arg · bio · micro · data 중 하나
+     desc 는 설명 문단, points 는 그 아래에 나오는 세부 주제 목록입니다.
+     figures 는 그림 목록입니다. 첫 번째 그림이 크게, 나머지는 작게 나오고 누르면 확대됩니다. */
+  research: [
+    {
+      icon: "virus",
+      title: "Environmental omics and wastewater-based molecular diagnosis",
+      desc: "We analyze wastewater at the molecular level. Digital PCR quantifies the RNA of pathogenic viruses and human-specific fecal indicators, and RNA-based assays show which antibiotic resistance genes (ARGs) are actually being expressed. Metagenomic analysis then explores the diversity of microorganisms and viruses in the same samples.",
+      points: [
+        "Multiplex detection of pathogenic viruses and fecal indicator viruses in wastewater",
+        "RNA-based surveillance of ARG transcripts in regional wastewater",
+        "Quantitative detection of PHA synthesis genes and other useful genes in wastewater microorganisms",
+        "Metagenomic analysis of bacterial and viral communities in wastewater and activated sludge"
+      ],
+      figures: [
+        { src: "images/wbe-workflow.webp",
+          caption: "Workflow of wastewater-based virus surveillance: nucleic acids extracted from treatment plant influent are quantified by nanoplate-based digital PCR." },
+        { src: "images/arg-maps.webp",
+          caption: "Weekly maps of blaTEM transcript levels across wastewater treatment plant service areas in Incheon." },
+        { src: "images/pha-microbiome.webp",
+          caption: "Genus-level composition of wastewater microbial communities and gene copy concentrations (GC/mL) by sampling site." },
+        { src: "images/virome-diversity.webp",
+          caption: "Viral diversity in wastewater: alpha diversity, ordination by season, and family- and genus-level composition." }
+      ]
+    },
+    {
+      icon: "vision",
+      title: "Vision-AI for environmental forecasting",
+      desc: "We apply deep learning to microscope images to predict sludge bulking in wastewater treatment. Bright-field images of activated sludge are segmented into filamentous bacteria and flocs, and LIVE/DEAD fluorescence images (SYTO 9 and PI) of the same field are overlaid to read, pixel by pixel, whether the filaments are alive.",
+      points: [
+        "Sampling, viability staining, and fluorescence imaging of activated sludge",
+        "Deep learning-based pixel segmentation of filaments and flocs",
+        "Viability calculation and sludge bulking prediction"
+      ],
+      figures: [
+        { src: "images/sludge-vision-ai.webp",
+          caption: "Deep learning-based segmentation of bright-field images is combined with SYTO 9 and PI viability staining to calculate viability and predict sludge bulking." }
+      ]
+    },
+    {
+      icon: "energy",
+      title: "Green energy harvesting materials",
+      desc: "We develop cement-based supercapacitor electrodes built on fungal mycelium networks. The mycelium forms a three-dimensional framework inside the cement, so that a structural material can also store energy.",
+      points: [
+        "Fungal mycelium culture",
+        "Fabrication of mycelium–cement electrode specimens",
+        "Evaluation as energy-storing structural materials"
+      ],
+      figures: [
+        { src: "images/mycelium-supercapacitor.webp",
+          caption: "Structure of the mycelium–cement supercapacitor: two carbon–mycelium cement electrodes, a glass fiber separator, and an electrolyte." }
+      ]
+    }
+  ],
+
+  /* ── 책임교수 (Member 탭) ────────────────────────────────────────── */
+  pi: {
+    name: "Do Gyun Lee, Ph.D.",
+    title: "Professor, Department of Environmental Engineering, Incheon National University",
+    photo: "",          // 예: "images/pi.jpg"
+    email: "dlee31@inu.ac.kr",
+    tel: "+82-32-835-8779",
+    education: [
+      "Ph.D., Texas A&M University",
+      "M.S., University of California, Berkeley",
+      "B.S., Korea University"
+    ],
+    career: [
+      "2024.09 – present　Professor, Incheon National University",
+      "2025.09 – 2026.02　Visiting Scholar, Texas A&M University",
+      "2021.09 – 2022.03　Visiting Scholar, University of Florida",
+      "2019.09 – 2024.08　Associate Professor, Incheon National University",
+      "2015.09 – 2019.08　Assistant Professor, Incheon National University",
+      "2015.03 – 2015.08　Postdoctoral Fellow, Johns Hopkins Bloomberg School of Public Health",
+      "2012.11 – 2015.03　Assistant/Associate Specialist, Earth Research Institute, University of California, Santa Barbara"
+    ]
+  },
+
+  /* ── 구성원 (Member 탭) ──────────────────────────────────────────────
+     topic 은 연구 관심 분야입니다. 비워 두면("") 화면에 TBD 로 나옵니다. */
+  members: [
+    {
+      group: "Ph.D. student",
+      people: [
+        { name: "Youngrae Jo", topic: "Wastewater-based epidemiology / Environmental-omics", email: "", photo: "" }
+      ]
+    },
+    {
+      group: "M.S. students",
+      people: [
+        { name: "Boram Kim", topic: "Wastewater surveillance of antimicrobial resistance", email: "", photo: "" },
+        { name: "Hwigyeom Yang", topic: "AI-driven sludge bulking prediction using viability staining", email: "", photo: "" }
+      ]
+    },
+    {
+      group: "Undergraduate students",
+      people: [
+        { name: "Minseon Kim", topic: "", email: "", photo: "" },
+        { name: "Hongpyo Bae", topic: "", email: "", photo: "" },
+        { name: "Seoyeon Lee", topic: "Developing microbial supercapacitors", email: "", photo: "" },
+        { name: "Jaeeon Choi", topic: "Developing microbial supercapacitors", email: "", photo: "" },
+        { name: "Yeonho Yoo", topic: "Developing microbial supercapacitors", email: "", photo: "" }
+      ]
+    }
+  ],
+
+  /* ── 졸업생 (Alumni 탭) ──────────────────────────────────────────────
+     degree 는 "Ph.D.", "M.S.", "B.S." 중 하나로 적으세요. 학위별로 묶여 나옵니다. */
+  alumni: [
+    { degree: "M.S.", name: "Seongwook Kim", now: "Environmental Research Institute, Environmental Corporation of Incheon (Eco-i)" },
+    { degree: "M.S.", name: "Youngrae Jo", now: "Ph.D. Student, Department of Environmental Engineering, Incheon National University" },
+    { degree: "M.S.", name: "Seoyeon Mo", now: "Department of Research & Business Development, Coway EnTech" },
+    { degree: "M.S.", name: "Seoyun Choi", now: "Clean Water Research Institute, Incheon Waterworks Headquarters" },
+    { degree: "M.S.", name: "Byeongmin Chae", now: "Ph.D. Student, Department of Chemical Engineering, Pohang University of Science and Technology (POSTECH)" },
+    { degree: "M.S.", name: "Yujung Shin", now: "N.A." },
+    { degree: "M.S.", name: "Soorim Oh", now: "Division of Living Environment, Incheon Metropolitan City Institute of Health and Environment" },
+
+    { degree: "B.S.", name: "Jimin Kim", now: "REPILL Inc." },
+    { degree: "B.S.", name: "Seungeon Boo", now: "N.A." },
+    { degree: "B.S.", name: "Dongwon Kim", now: "Taihan Cable & Solution" },
+    { degree: "B.S.", name: "Chaeeun Lee", now: "N.A." },
+    { degree: "B.S.", name: "Youngrin Na", now: "Incheon Housing & City Development Corporation" },
+    { degree: "B.S.", name: "Minsu Choi", now: "Research Scientist, CIRES/NOAA GSL" }
+  ],
+
+  /* ── 논문 (Publication 탭, 최신순) ───────────────────────────────────
+     2020년까지의 논문은 화면에서 "~2020" 한 묶음으로 나옵니다.
+     authors 를 비워 두면("") 저자 없이 나옵니다. */
+  publications: [
+    { year: 2026, authors: "Kim, B., Jo, Y., & Lee, D. G.",
+      title: "A review of analytical methods and normalization strategies for improving wastewater-based epidemiology (WBE)",
+      journal: "Analytical Science & Technology", detail: "39(6), 352–367", doi: "10.5806/AST.2026.39.6.352" },
+    { year: 2026, authors: "Chae, B., Jo, Y., Choi, J., Park, J., & Lee, D. G.",
+      title: "Digital PCR quantification of potential polyhydroxyalkanoates-accumulating microbial populations in wastewater",
+      journal: "International Biodeterioration & Biodegradation", detail: "214, 106406", doi: "10.1016/j.ibiod.2026.106406" },
+    { year: 2026, authors: "Kim, J., Jo, Y., Kim, B., Lim, C., Kim, M.-D., Kim, M., Choi, H., Koh, Y.-J., & Lee, D. G.",
+      title: "Digital PCR-based detection of blaTEM transcripts in urban wastewater",
+      journal: "Korean Journal of Microbiology", detail: "62(2), 112–120", doi: "10.7845/kjm.2026.6019" },
+    { year: 2026, authors: "Mo, S., Jo, Y., Kim, J. H., & Lee, D. G.",
+      title: "First wastewater-based surveillance of tomato brown rugose fruit virus (ToBRFV) in Korea",
+      journal: "Food and Environmental Virology", detail: "18, 29", doi: "10.1007/s12560-026-09702-5" },
+    { year: 2026, authors: "Jo, Y., Choi, S., & Lee, D. G.",
+      title: "Chip-based digital PCR approach for improved SARS-CoV-2 quantification for endemic wastewater surveillance",
+      journal: "Water Environment Research", detail: "98(4), e70372", doi: "10.1002/wer.70372" },
+    { year: 2025, authors: "Jo, Y., Shin, Y., Choi, S., & Lee, D. G.",
+      title: "Evaluation of remaining capacity of carbon block filters in a household water purifier for recycling",
+      journal: "Korean Chemical Engineering Research", detail: "63(4), 105129", doi: "10.9713/kcer.2025.63.4.105129" },
+    { year: 2024, authors: "Mo, S., Chae, B., & Lee, D. G.",
+      title: "Improving adsorption efficiency of recycled activated carbon from household water purifiers through sonication",
+      journal: "Journal of Korean Society of Environmental Engineers", detail: "46(5), 175–184", doi: "10.4491/KSEE.2024.46.5.175" },
+    { year: 2024, authors: "Chae, B., & Lee, D. G.",
+      title: "Bioanalytical tools in water quality assessment (2nd ed.) [Book review]",
+      journal: "Australasian Journal of Environmental Management", detail: "31(1), 126–127", doi: "10.1080/14486563.2023.2280255" },
+    { year: 2023, authors: "Chae, B., Oh, S., & Lee, D. G.",
+      title: "Is 5 mm still a good upper size boundary for microplastics in aquatic environments? Perspectives on size distribution and toxicological effects",
+      journal: "Marine Pollution Bulletin", detail: "196, 115591", doi: "10.1016/j.marpolbul.2023.115591" },
+    { year: 2023, authors: "Chen, J., Wang, L., Wang, H., Kang, H., Hwang, M.-H., & Lee, D. G.",
+      title: "Influences of PM2.5 pollution on the public's negative emotions, risk perceptions, and coping behaviors: A cross-national study in China and Korea",
+      journal: "Journal of Risk Research", detail: "26(4), 367–379", doi: "" },
+    { year: 2023, authors: "Kim, J.-S., Lee, D. G., & Hwang, M.-H.",
+      title: "Particulate matter 2.5 level modulates brachial artery flow-mediated dilation response to aerobic exercise in healthy young men",
+      journal: "Applied Sciences", detail: "13(8), 4936", doi: "10.3390/app13084936" },
+    { year: 2023, authors: "Choi, S., Chae, B., Yang, H., & Lee, D. G.",
+      title: "Is practicing indoor physical activity safe? Consideration of exposure to PM2.5",
+      journal: "Iranian Journal of Public Health", detail: "52(12), 2703–2705", doi: "10.18502/ijph.v52i12.14333" },
+    { year: 2023, authors: "Chae, B., & Lee, D. G.",
+      title: "An invisible threat to public health: Nano-sized colorants in hair fiber",
+      journal: "Iranian Journal of Public Health", detail: "52(5), 1092–1094", doi: "10.18502/ijph.v52i5.12732" },
+    { year: 2023, authors: "Choi, S., Shin, Y. J., Chae, B., Mo, S., Hwang, M.-H., & Lee, D. G.",
+      title: "Improving stormwater runoff quality using wasted activated carbon from a household water purifier",
+      journal: "Journal of Korean Society of Environmental Engineers", detail: "45(5), 267–273", doi: "10.4491/KSEE.2023.45.5.267" },
+    { year: 2023, authors: "Lee, D. G.",
+      title: "Biorenewable resources: Engineering new products from agriculture (2nd ed.) [Book review]",
+      journal: "Australasian Journal of Environmental Management", detail: "30(2), 268–270", doi: "10.1080/14486563.2023.2195818" },
+    { year: 2022, authors: "Kim, J.-S., Lee, D. G., Wang, L., Kang, H., & Hwang, M.-H.",
+      title: "Acute moderate-intensity aerobic exercise under high PM2.5 levels does not influence the pulmonary function and lung diffusion capacity in healthy young men",
+      journal: "Applied Sciences", detail: "12(19), 10080", doi: "10.3390/app121910080" },
+    { year: 2022, authors: "Lee, D. G.",
+      title: "Factors for adsorption mechanism to remove 1,2-dichlorobenzene using carbon nanotubes in a water treatment system",
+      journal: "Iranian Journal of Public Health", detail: "51(10), 2365–2366", doi: "10.18502/ijph.v51i10.10998" },
+    { year: 2022, authors: "Na, Y. R., Lee, D. G., & Kim, T. J.",
+      title: "Application of i-Tree Eco for ecological evaluation of street trees",
+      journal: "Journal of the Korean Society of Hazard Mitigation", detail: "22(2), 15–25", doi: "10.9798/KOSHAM.2022.22.2.15" },
+    { year: 2022, authors: "Chae, B., Kim, J., & Lee, D. G.",
+      title: "Exploring partnering and joint ventures in the construction industry: A brief perspective",
+      journal: "Journal of Southwest Jiaotong University", detail: "57(1)", doi: "10.35741/issn.0258-2724.57.1.63" },
+    { year: 2021, authors: "Wang, H., Wang, L., Kang, H., Hwang, M.-H., Lee, D. G., & Ju, D. Y.",
+      title: "Public needs for wearable particulate matter devices and their influencing factors",
+      journal: "Electronics", detail: "10(24), 3069", doi: "10.3390/electronics10243069" },
+    { year: 2021, authors: "Shin, Y. J., Kim, Y. I., Kim, J. G., Yeom, S. I., & Lee, D. G.",
+      title: "A study on current status and trends of recycling used water purifier filters",
+      journal: "Journal of Korean Society on Water Environment", detail: "37(5), 398–404", doi: "10.15681/KSWE.2021.37.5.398" },
+    { year: 2021, authors: "Oh, S., & Lee, D. G.",
+      title: "A review of research trends in microplastic analysis in an aquatic system",
+      journal: "Korean Chemical Engineering Research", detail: "59(3), 316–325", doi: "10.9713/kcer.2021.59.3.316" },
+    { year: 2021, authors: "Kim, J., Kim, Y., Oh, S., Kim, T., & Lee, D.",
+      title: "Estimation of environmental impact of paperless office based on simple model scenarios",
+      journal: "International Journal of Sustainable Building Technology and Urban Development", detail: "12(1), 44–60", doi: "10.22712/susb.20210005" },
+    { year: 2021, authors: "Lee, D. G.",
+      title: "Sustainable energy (2nd ed.) [Book review]",
+      journal: "Australasian Journal of Environmental Management", detail: "28(1), 72–73", doi: "10.1080/14486563.2020.1846857" },
+    { year: 2019, authors: "Kwon, Y., & Lee, D. G.",
+      title: "Removal of contaminants of emerging concern (CECs) using a membrane bioreactor (MBR): A short review",
+      journal: "Global NEST Journal", detail: "21(3), 337–346", doi: "" },
+    { year: 2018, authors: "Lee, D. G.",
+      title: "Conceptual design for developing a bioreactor with nano-materials for the triclosan removal in wastewater treatment systems",
+      journal: "Iranian Journal of Public Health", detail: "47(1), 133–134", doi: "" },
+    { year: 2017, authors: "Roehrdanz, P. R., Feraud, M., Lee, D. G., Means, J. C., Snyder, S. A., & Holden, P. A.",
+      title: "Spatial models of sewer pipe leakage predict the occurrence of wastewater indicators in shallow urban groundwater",
+      journal: "Environmental Science & Technology", detail: "51(3), 1213–1223", doi: "10.1021/acs.est.6b05015" },
+    { year: 2017, authors: "Kwon, Y., & Lee, D. G.",
+      title: "Occurrence of pharmaceutical and personal care products (PPCPs) in the African aquatic environment: A brief review for the future of environment",
+      journal: "Fresenius Environmental Bulletin", detail: "26(10), 5971–5979", doi: "" },
+    { year: 2016, authors: "Lee, D. G., & Kim, T. J.",
+      title: "Development of load duration curve for nitrate in surface waters at ungauged control points: A case study on Carters and Burton Creeks, Texas",
+      journal: "Fresenius Environmental Bulletin", detail: "25(8), 3030–3037", doi: "" },
+    { year: 2015, authors: "Lee, D. G., Roehrdanz, P. R., Feraud, M., Ervin, J., Anumol, T., Jia, A., Park, M., Tamez, C., Morelius, E. W., Gardea-Torresdey, J. L., Izbicki, J., Means, J. C., Snyder, S. A., & Holden, P. A.",
+      title: "Wastewater compounds in urban shallow groundwater wells correspond to exfiltration probabilities of nearby sewers",
+      journal: "Water Research", detail: "85, 467–475", doi: "10.1016/j.watres.2015.08.048" },
+    { year: 2015, authors: "Cho, K. C., Lee, D. G., Fuller, M. E., Hatzinger, P. B., Condee, C. W., & Chu, K. H.",
+      title: "Application of 13C and 15N stable isotope probing to characterize RDX degrading microbial communities under different electron-accepting conditions",
+      journal: "Journal of Hazardous Materials", detail: "297, 42–51", doi: "10.1016/j.jhazmat.2015.04.059" },
+    { year: 2015, authors: "Lee, D. G., Cho, K. C., & Chu, K. H.",
+      title: "Removal of triclosan in nitrifying activated sludge: Effects of ammonia amendment and bioaugmentation",
+      journal: "Chemosphere", detail: "125, 9–15", doi: "10.1016/j.chemosphere.2014.12.085" },
+    { year: 2015, authors: "Lee, D. G., & Chu, K. H.",
+      title: "Abundances of triclosan-degrading microorganisms in activated sludge systems",
+      journal: "Environmental Engineering Research", detail: "20(1), 105–109", doi: "10.4491/eer.2014.074" },
+    { year: 2015, authors: "Lee, D. G.",
+      title: "Removal of a synthetic broad-spectrum antimicrobial agent, triclosan, in wastewater treatment systems: A short review",
+      journal: "Environmental Engineering Research", detail: "20(2), 111–120", doi: "10.4491/eer.2014.081" },
+    { year: 2015, authors: "Lee, D. G.",
+      title: "Conceptual approach for developing sustainable, active antimicrobial-delivery nanosystems for microbial contamination removal in drinking and industrial water systems",
+      journal: "KSCE Journal of Civil Engineering", detail: "19(7), 2024–2028", doi: "10.1007/s12205-015-0412-2" },
+    { year: 2014, authors: "Wang, B., Rezenom, Y. H., Cho, K. C., Tran, J. L., Lee, D. G., Russell, D. H., Gill, J. J., Young, R., & Chu, K. H.",
+      title: "Cultivation of lipid-producing bacteria with lignocellulosic biomass: Effects of inhibitory compounds of lignocellulosic hydrolysates",
+      journal: "Bioresource Technology", detail: "161, 162–170", doi: "10.1016/j.biortech.2014.02.133" },
+    { year: 2014, authors: "Lee, D. G., Cho, K. C., & Chu, K. H.",
+      title: "Identification of triclosan-degrading bacteria in a triclosan enrichment culture using stable isotope probing",
+      journal: "Biodegradation", detail: "25(1), 55–65", doi: "10.1007/s10532-013-9640-7" },
+    { year: 2013, authors: "Lee, D. G., & Chu, K. H.",
+      title: "Effects of growth substrate on triclosan biodegradation potential of oxygenase-expressing bacteria",
+      journal: "Chemosphere", detail: "93(9), 1904–1911", doi: "10.1016/j.chemosphere.2013.06.069" },
+    { year: 2013, authors: "Cho, K. C., Lee, D. G., Roh, H. K., Fuller, M. E., Hatzinger, P. B., & Chu, K. H.",
+      title: "Application of 13C-stable isotope probing to identify RDX-degrading microorganisms in groundwater",
+      journal: "Environmental Pollution", detail: "178, 350–360", doi: "10.1016/j.envpol.2013.03.033" },
+    { year: 2012, authors: "Lee, D. G., Zhao, F., Rezenom, Y. H., Russell, D. H., & Chu, K. H.",
+      title: "Biodegradation of triclosan by a wastewater microorganism",
+      journal: "Water Research", detail: "46(13), 4226–4234", doi: "10.1016/j.watres.2012.05.025" }
+  ],
+
+  /* ── 소식 (Home 탭, 최신 5건까지 표시) ───────────────────────────── */
+  news: [
+    { date: "2026.07", title: "New paper in International Biodeterioration & Biodegradation", body: "Digital PCR quantification of potential PHA-accumulating microbial populations in wastewater." },
+    { date: "2026.06", title: "New paper in Food and Environmental Virology", body: "The first wastewater-based surveillance of ToBRFV in Korea." },
+    { date: "2026.04", title: "New paper in Water Environment Research", body: "Chip-based digital PCR for SARS-CoV-2 quantification in endemic wastewater surveillance." }
+  ],
+
+  /* ── 연락처 ──────────────────────────────────────────────────────── */
+  contact: {
+    room: "Room 317, Building 27, Incheon National University",
+    address: "119 Academy-ro, Yeonsu-gu, Incheon 22012, Republic of Korea",
+    tel: "+82-32-835-4737",
+    email: "envbio@inu.ac.kr",
+    mapUrl: "https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EB%8C%80%ED%95%99%EA%B5%90%2027%ED%98%B8%EA%B4%80"
+  }
+};
+/* ============================ 여기까지 수정 ============================ */
+
+</script>
+
+<script>
+/* ── 아래는 화면을 그리는 코드입니다. 내용 수정에는 건드릴 필요가 없습니다. ── */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sample = o => o.sample ? '<span class="sample">Sample</span>' : "";
+const tags = list => (list || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+const avatar = p => `<div class="avatar">${p.photo ? `<img src="${esc(p.photo)}" alt="Photo of ${esc(p.name)}">` : esc(p.name.slice(0,1))}</div>`;
+const ICONS = {
+  vision:'<path d="M6 16V7h9M33 7h9v9M42 32v9h-9M15 41H6v-9"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="2.5"/>',
+  energy:'<path d="M27 5L10 27h12l-3 16 19-24H25z"/>',
+  wbe:'<path d="M4 38h40"/><path d="M4 28h9l4-12 6 20 5-14 3 6h13"/>',
+  virus:'<circle cx="24" cy="24" r="9"/><path d="M24 15V7M24 41v-8M15 24H7M41 24h-8M17.6 17.6l-5.6-5.6M36 36l-5.6-5.6M30.4 17.6L36 12M12 36l5.6-5.6"/><circle cx="24" cy="5.5" r="1.5"/><circle cx="24" cy="42.5" r="1.5"/><circle cx="5.5" cy="24" r="1.5"/><circle cx="42.5" cy="24" r="1.5"/>',
+  arg:'<circle cx="24" cy="24" r="15"/><path d="M24 9a15 15 0 0 1 13 7.5" stroke-width="6"/><path d="M13.4 34.6a15 15 0 0 1-4.3-9" stroke-width="6"/><path d="M20 24h8M24 20v8"/>',
+  bio:'<path d="M9 40C9 22 20 9 40 9c0 20-13 31-31 31z"/><path d="M9 40L29 20"/><path d="M19 30h-7M24 25v-8M29 20h7"/>',
+  micro:'<path d="M8 14l6-4 5 5-3 6-7-1z"/><circle cx="33" cy="12" r="4"/><path d="M26 24l8-2 4 6-5 6-8-3z"/><circle cx="12" cy="32" r="3"/><path d="M18 40l4-3 3 4"/><circle cx="40" cy="40" r="2"/>',
+  data:'<path d="M5 43h38"/><path d="M10 43V30M19 43V22M28 43V26M37 43V14"/><path d="M10 22l9-8 9 4 9-12"/><circle cx="10" cy="22" r="1.6"/><circle cx="19" cy="14" r="1.6"/><circle cx="28" cy="18" r="1.6"/><circle cx="37" cy="6" r="1.6"/>'
+};
+const icon = k => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.data}</svg>`;
+
+/* 맨 위: (대학 로고) · AEBT Lab */
+if (SITE.univ.logo) { $("univ-id").hidden = false; $("univ-sep").hidden = false; $("univ-id").innerHTML = `<img src="${esc(SITE.univ.logo)}" alt="${esc(SITE.univ.nameEn)}">`; }
+$("brand").innerHTML = `<img src="${esc(SITE.lab.logo)}" alt="${esc(SITE.lab.short)} logo"><b>${esc(SITE.lab.short)}</b>`;
+
+/* 첫 화면 */
+$("b-name").textContent = SITE.lab.nameEn;
+$("b-dept").textContent = SITE.univ.affiliation;
+if (SITE.hero.image) {
+  $("banner").classList.add("has-img");
+  $("banner").style.backgroundImage = `linear-gradient(rgba(8,32,24,.55),rgba(8,32,24,.55)),url("${SITE.hero.image}")`;
+}
+$("home-contact").innerHTML = `
+  <dt>Address</dt><dd>${esc(SITE.contact.room)}<small>${esc(SITE.contact.address)}</small></dd>
+  <dt>Tel</dt><dd>${esc(SITE.contact.tel)}</dd>
+  <dt>E-mail</dt><dd><a href="mailto:${esc(SITE.contact.email)}">${esc(SITE.contact.email)}</a></dd>`;
+
+/* dPCR 파티션 그림: 양성 칸이 모여 DNA 이중나선(또는 바이러스) 모양을 이룬다. 모양은 SITE.hero.pattern 으로 고른다 */
+const PLATE = { idx: 0, layers: [], timer: 0, raf: 0, geom: null };
+
+/* 칸의 위치(x, y: 가운데가 0, 그림 폭이 1)를 받아 그 칸이 그림의 어느 부분인지 알려 준다.
+   1 = 초록(표적), 2 = 노랑(지표), 3·4 = 옅은 초록·노랑, 0 = 바탕.  u 는 칸 하나의 크기 */
+const SHAPES = {
+  helix(x, y, u){
+    const th = -0.38, xr = x * Math.cos(th) - y * Math.sin(th), yr = x * Math.sin(th) + y * Math.cos(th);
+    const L = 0.50, A = 0.15, lam = 0.46;
+    if (Math.abs(xr) > L) return 0;
+    const ph = 2 * Math.PI * xr / lam, sn = Math.sin(ph), slope = A * 2 * Math.PI / lam * Math.cos(ph), k = Math.sqrt(1 + slope * slope);
+    const d1 = Math.abs(yr - A * sn) / k, d2 = Math.abs(yr + A * sn) / k, t = 1.15 * u;
+    if (d1 < t && d2 < t) return Math.cos(ph) > 0 ? 1 : 2;      // 두 가닥이 만나는 곳
+    if (d1 < t) return 1;
+    if (d2 < t) return 2;
+    const step = lam / 8, near = Math.abs(xr - Math.round(xr / step) * step);
+    if (near < 0.5 * u && Math.abs(yr) < A * Math.abs(sn) - 1.6 * u) return (yr * sn > 0) ? 3 : 4;   // 염기쌍
+    return 0;
+  },
+  virus(x, y, u){
+    const R = 0.21, d = Math.hypot(x, y), n = 10, a0 = Math.round(Math.atan2(y, x) / (2 * Math.PI / n)) * (2 * Math.PI / n);
+    const along = x * Math.cos(a0) + y * Math.sin(a0), across = Math.abs(-x * Math.sin(a0) + y * Math.cos(a0));
+    if (Math.hypot(x - (R + 0.115) * Math.cos(a0), y - (R + 0.115) * Math.sin(a0)) < 1.9 * u) return 2;   // 돌기 끝
+    if (Math.abs(d - R) < 1.2 * u) return 1;                                                             // 껍질
+    if (along > R && along < R + 0.1 && across < 0.8 * u) return 1;                                       // 돌기
+    if (Math.abs(x) < 0.13 && Math.abs(y - 0.045 * Math.sin(2 * Math.PI * x / 0.13)) < 0.9 * u) return 4; // 안쪽 유전체
+    return 0;
+  },
+  drop(x, y, u){
+    const cx = 0, cy = 0.09, R = 0.19, top = -0.33;
+    const inside = (px, py) => {
+      if (Math.hypot(px - cx, py - cy) < R) return true;
+      if (py >= cy || py < top) return false;
+      const dd = cy - top, tl = Math.sqrt(dd * dd - R * R), half = R * (py - top) / tl;   // 꼭짓점에서 원에 닿는 접선 사이
+      return Math.abs(px - cx) < half && (py - top) < tl * tl / dd + 0.02;
+    };
+    if (!inside(x, y)) return 0;
+    const e = 1.5 * u;
+    if (!inside(x + e, y) || !inside(x - e, y) || !inside(x, y + e) || !inside(x, y - e)) return 1;       // 물방울 테두리
+    if (Math.abs(y - (cy + 0.03 + 0.022 * Math.sin(2 * Math.PI * x / 0.15))) < 0.9 * u) return 2;         // 물결
+    if (Math.abs(y - (cy + 0.09 + 0.018 * Math.sin(2 * Math.PI * x / 0.15 + 2))) < 0.7 * u && Math.abs(x) < 0.1) return 4;
+    return 0;
+  }
+};
+
+/* 그림마다 칸별 색과 진하기를 미리 계산해 둔다 */
+function plateBuild(){
+  const cv = $("plate"), w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (!w || !h) return false;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cell = w < 380 ? 5 : 6, gap = 2, pitch = cell + gap;
+  const cols = Math.floor((w + gap) / pitch), rows = Math.floor((h + gap) / pitch), n = cols * rows;
+  PLATE.geom = { ctx, w, h, cell, pitch, cols, rows, n, ox: (w - (cols * pitch - gap)) / 2, oy: (h - (rows * pitch - gap)) / 2 };
+  let s = 20261229;                                  // 고정된 난수 씨앗: 새로 고쳐도 같은 그림
+  const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  PLATE.delay = Float32Array.from({ length: n }, rnd);
+  const names = SITE.hero.patterns && SITE.hero.patterns.length ? SITE.hero.patterns : ["random"];
+  PLATE.layers = names.map(name => {
+    const shape = SHAPES[name], kind = new Uint8Array(n), alpha = new Float32Array(n);
+    for (let r = 0, i = 0; r < rows; r++) for (let c = 0; c < cols; c++, i++) {
+      const x = (c + 0.5) / cols - 0.5, y = ((r + 0.5) / rows - 0.5) * rows / cols;
+      const part = shape ? shape(x, y, 1 / cols) : 0, a = rnd(), b = rnd(), v = rnd();
+      let k = 0;                                     // 0 음성, 1 표적 양성, 2 지표 양성
+      if (!shape) k = a < 0.115 ? 1 : b < 0.22 ? 2 : 0;
+      else if (part === 1 || part === 2) k = a < 0.94 ? part : 0;
+      else if (part === 3 || part === 4) k = a < 0.8 ? part - 2 : 0;
+      else k = a < 0.018 ? 1 : b < 0.03 ? 2 : 0;     // 바탕에 드문드문 섞인 양성
+      kind[i] = k;
+      alpha[i] = !k ? 0 : part >= 3 ? 0.45 : part || !shape ? 0.82 + v * 0.18 : 0.5 + v * 0.3;
+    }
+    return { kind, alpha };
+  });
+  if (PLATE.idx >= PLATE.layers.length) PLATE.idx = 0;
+  return true;
+}
+
+/* from 그림에서 to 그림으로 p(0~1)만큼 넘어간 상태를 그린다. 칸마다 바뀌는 때가 조금씩 다르다 */
+function platePaint(from, to, p){
+  const { ctx, w, h, cell, pitch, cols, rows, ox, oy } = PLATE.geom, A = PLATE.layers[from], B = PLATE.layers[to];
+  const COLOR = ["", "#bfe86f", "#f1b84a"];
+  ctx.clearRect(0, 0, w, h);
+  for (let r = 0, i = 0; r < rows; r++) for (let c = 0; c < cols; c++, i++) {
+    const x = ox + c * pitch, y = oy + r * pitch;
+    const q = from === to ? 1 : Math.min(1, Math.max(0, (p * 1.7 - PLATE.delay[i]) / 0.7));
+    ctx.globalAlpha = 1; ctx.fillStyle = "rgba(255,255,255,.09)";
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, cell, cell, 1.2) : ctx.rect(x, y, cell, cell); ctx.fill();
+    if (A.kind[i] && q < 1) { ctx.globalAlpha = A.alpha[i] * (1 - q); ctx.fillStyle = COLOR[A.kind[i]]; ctx.fillRect(x, y, cell, cell); }
+    if (B.kind[i] && q > 0) { ctx.globalAlpha = B.alpha[i] * q; ctx.fillStyle = COLOR[B.kind[i]]; ctx.fillRect(x, y, cell, cell); }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* 정해진 시간마다 다음 그림으로 넘어간다. 움직임 줄이기를 켠 기기에서는 첫 그림에 머문다 */
+function plateSchedule(){
+  clearTimeout(PLATE.timer); cancelAnimationFrame(PLATE.raf);
+  if (PLATE.layers.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  PLATE.timer = setTimeout(() => {
+    if (document.hidden || !$("plate").clientWidth) return plateSchedule();   // 안 보일 때는 건너뛴다
+    const from = PLATE.idx, to = (from + 1) % PLATE.layers.length, t0 = performance.now(), dur = 1600;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      platePaint(from, to, p);
+      if (p < 1) PLATE.raf = requestAnimationFrame(step); else { PLATE.idx = to; plateSchedule(); }
+    };
+    PLATE.raf = requestAnimationFrame(step);
+  }, Math.max(2, SITE.hero.seconds || 6) * 1000);
+}
+
+function drawPlate(){
+  clearTimeout(PLATE.timer); cancelAnimationFrame(PLATE.raf);
+  if (!plateBuild()) return;
+  platePaint(PLATE.idx, PLATE.idx, 1);
+  plateSchedule();
+}
+drawPlate();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawPlate, 150); });
+
+/* 연구 분야 */
+const figure = f => `<figure class="fig"><button type="button" data-src="${esc(f.src)}" data-cap="${esc(f.caption)}" aria-label="Enlarge figure: ${esc(f.caption)}"><img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy"></button><figcaption>${esc(f.caption)}</figcaption></figure>`;
+$("research-list").innerHTML = SITE.research.map(r => {
+  const figs = r.figures || [];
+  return `<article class="area">
+  <div class="area-text">${icon(r.icon)}<h3>${esc(r.title)}</h3>
+  <p class="desc">${esc(r.desc)}</p>
+  ${r.points && r.points.length ? `<ul class="points">${r.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+  ${r.tags && r.tags.length ? `<div class="tags">${tags(r.tags)}</div>` : ""}</div>
+  <div class="figs">${figs.length ? figure(figs[0]) : ""}${figs.length > 1 ? `<div class="more">${figs.slice(1).map(figure).join("")}</div>` : ""}</div>
+  </article>`;
+}).join("");
+
+/* 그림 확대: 그림을 누르면 크게 보이고, 다시 누르거나 Esc 로 닫힌다 */
+const lightbox = $("lightbox");
+const closeLightbox = () => { lightbox.hidden = true; $("lb-img").removeAttribute("src"); };
+document.addEventListener("click", e => {
+  const b = e.target.closest(".fig button");
+  if (b) { $("lb-img").src = b.dataset.src; $("lb-img").alt = b.dataset.cap; $("lb-cap").textContent = b.dataset.cap; lightbox.hidden = false; $("lb-close").focus(); return; }
+  if (!lightbox.hidden && e.target.closest("#lightbox")) closeLightbox();
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
+
+
+/* 책임교수 */
+const pi = SITE.pi;
+const cvBlock = (title, list, wide) => list && list.length ? `<div class="${wide ? "wide" : ""}"><h4>${title}</h4><ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+$("pi").innerHTML = `
+  ${avatar(pi)}
+  <div>
+    <h3>${esc(pi.name)}</h3>
+    <p class="role">${esc(pi.title)}</p>
+    <p class="reach"><span>E-mail <a href="mailto:${esc(pi.email)}">${esc(pi.email)}</a></span><span>Tel ${esc(pi.tel)}</span></p>
+    <div class="cv">
+      ${cvBlock("Education", pi.education)}
+      ${cvBlock("Career", pi.career)}
+    </div>
+  </div>`;
+
+/* 구성원 */
+$("members").innerHTML = SITE.members.map(g => `
+  <div class="group"><h3>${esc(g.group)}</h3><div class="people">
+  ${g.people.map(p => `<div class="person">${avatar(p)}<div><b>${esc(p.name)}</b>${sample(p)}<span>${esc(p.topic || "TBD")}</span>${p.email ? `<span><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></span>` : ""}</div></div>`).join("")}
+  </div></div>`).join("");
+
+/* 논문: 연도 표시는 묶음의 첫 줄에만 */
+const groupOf = p => p.year <= 2020 ? "~2020" : String(p.year);   /* 2020년까지는 한 묶음 */
+let prevGroup = "";
+$("pubs").innerHTML = SITE.publications.map(p => {
+  const g = groupOf(p), label = g !== prevGroup ? g : ""; prevGroup = g;
+  return `<li><span class="y">${label}</span><div><span class="t">${esc(p.title)}</span>
+  <span class="m">${p.authors ? esc(p.authors) + " · " : ""}${g === "~2020" ? p.year + " · " : ""}<i>${esc(p.journal)}</i>${p.detail ? ", " + esc(p.detail) : ""}${p.doi ? ` · <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">doi:${esc(p.doi)}</a>` : ""}${sample(p)}</span></div></li>`;
+}).join("");
+
+/* 소식 */
+$("news-list").innerHTML = SITE.news.slice(0, 5).map(n => `<li><time>${esc(n.date)}</time><div><b>${esc(n.title)}</b>${sample(n)}<p>${esc(n.body)}</p></div></li>`).join("");
+const c = SITE.contact;
+
+/* 졸업생 */
+const DEGREES = [["Ph.D.", "박사"], ["M.S.", "석사"], ["B.S.", "학사"]];
+$("alumni-list").innerHTML = DEGREES.map(([en, ko]) => {
+  const list = SITE.alumni.filter(a => a.degree === en || a.degree === ko);
+  return `<div class="alumni-group"><h3 lang="en">${en}</h3>` + (list.length
+    ? `<div style="overflow-x:auto"><table class="alumni"><thead><tr><th>Name</th><th>Current position</th></tr></thead><tbody>${list.map(a => `<tr><td><b>${esc(a.name)}</b>${sample(a)}</td><td>${esc(a.now)}</td></tr>`).join("")}</tbody></table></div>`
+    : "") + `</div>`;
+}).join("");
+
+/* 연락처 */
+$("who").innerHTML = `<img src="${esc(SITE.lab.logo)}" alt=""><div><b lang="en">${esc(SITE.lab.nameEn)}</b><span>${esc(SITE.univ.affiliation)}</span></div>`;
+$("contact-dl").innerHTML = `
+  <dt>Address</dt><dd>${esc(c.room)}<small>${esc(c.address)}</small></dd>
+  <dt>Tel</dt><dd>${esc(c.tel)}</dd>
+  <dt>E-mail</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd>
+  <dt>Links</dt><dd><a href="${esc(c.mapUrl)}" target="_blank" rel="noopener">Naver Map</a>　<a href="${esc(SITE.univ.deptUrl)}" target="_blank" rel="noopener">${esc(SITE.univ.deptEn)}</a></dd>`;
+$("copy").textContent = `© ${new Date().getFullYear()} ${SITE.lab.nameEn}, ${SITE.univ.affiliation}`;
+
+/* 메뉴: 누른 탭에 해당하는 페이지만 보여 준다. 주소 끝의 #research 같은 이름으로 페이지를 구분한다. */
+const PAGE_NAMES = [...new Set([...document.querySelectorAll("[data-page]")].map(s => s.dataset.page))];
+function show(name){
+  if (!PAGE_NAMES.includes(name)) name = "home";
+  document.querySelectorAll("[data-page]").forEach(s => { s.hidden = s.dataset.page !== name; });
+  document.querySelectorAll(".nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + name));
+  if (name === "home" && typeof drawPlate === "function") drawPlate();
+  window.scrollTo({top:0, behavior:"instant"});
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const name = a.getAttribute("href").slice(1);
+  try { location.hash = name; } catch (err) {}
+  show(name);
+});
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
