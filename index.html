@@ -431,7 +431,7 @@ const SITE = {
     {
       group: "Ph.D. student",
       people: [
-        { name: "Youngrae Jo", topic: "Environmental viromics", email: "rae3230@inu.ac.kr", photo: "" }
+        { name: "Youngrae Jo", topic: "Wastewater-based detection of viruses / Environmental Viromics", email: "rae3230@inu.ac.kr", photo: "" }
       ]
     },
     {
@@ -459,9 +459,9 @@ const SITE = {
     { degree: "M.S.", name: "Seongwook Kim", now: "Environmental Research Institute, Environmental Corporation of Incheon (Eco-i)" },
     { degree: "M.S.", name: "Youngrae Jo", now: "Ph.D. Student, Department of Environmental Engineering, Incheon National University" },
     { degree: "M.S.", name: "Seoyeon Mo", now: "Department of Research & Business Development, Coway EnTech" },
-    { degree: "M.S.", name: "Seoyun Choi", now: "Clean Water Research Institute, Incheon Waterworks Headquarters" },
+    { degree: "M.S.", name: "Seoyoon Choi", now: "Clean Water Research Institute, Incheon Waterworks Headquarters" },
     { degree: "M.S.", name: "Byeongmin Chae", now: "Ph.D. Student, Department of Chemical Engineering, Pohang University of Science and Technology (POSTECH)" },
-    { degree: "M.S.", name: "Yujung Shin", now: "N.A." },
+    { degree: "M.S.", name: "Yujeong Shin", now: "N.A." },
     { degree: "M.S.", name: "Soorim Oh", now: "Division of Living Environment, Incheon Metropolitan City Institute of Health and Environment" },
 
     { degree: "B.S.", name: "Jimin Kim", now: "REPILL Inc." },
@@ -474,8 +474,14 @@ const SITE = {
 
   /* ── 논문 (Publication 탭, 최신순) ───────────────────────────────────
      2020년까지의 논문은 화면에서 "~2020" 한 묶음으로 나옵니다.
-     authors 를 비워 두면("") 저자 없이 나옵니다. */
+     authors 를 비워 두면("") 저자 없이 나옵니다.
+     status 는 아직 출판 전인 논문의 상태 문구입니다(예: "Accepted, ..."). 출판되면 status 를 지우고 doi 를 적습니다. */
   publications: [
+    // 아래 논문: 출판 후 status 를 지우고 doi: "10.9713/kcer.2027.65.1.105190" 로 바꾸면 링크가 생깁니다 (교정쇄에 인쇄된 DOI, 2026-12-31 기준 미등록)
+    { year: 2027, authors: "Yang, H., Jo, Y., & Lee, D. G.",
+      title: "Recent advances in polyhydroxyalkanoates production by wastewater-derived methanotrophs",
+      journal: "Korean Chemical Engineering Research", detail: "65(1), 105190", doi: "",
+      status: "Accepted, to be published in February 2027" },
     { year: 2026, authors: "Kim, B., Jo, Y., & Lee, D. G.",
       title: "A review of analytical methods and normalization strategies for improving wastewater-based epidemiology (WBE)",
       journal: "Analytical Science & Technology", detail: "39(6), 352–367", doi: "10.5806/AST.2026.39.6.352" },
@@ -903,7 +909,7 @@ let prevGroup = "";
 $("pubs").innerHTML = SITE.publications.map(p => {
   const g = groupOf(p), label = g !== prevGroup ? g : ""; prevGroup = g;
   return `<li><span class="y">${label}</span><div><span class="t">${esc(p.title)}</span>
-  <span class="m">${p.authors ? esc(p.authors) + " · " : ""}${g === "~2020" ? p.year + " · " : ""}<i>${esc(p.journal)}</i>${p.detail ? ", " + esc(p.detail) : ""}${p.doi ? ` · <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">doi:${esc(p.doi)}</a>` : ""}${sample(p)}</span></div></li>`;
+  <span class="m">${p.authors ? esc(p.authors) + " · " : ""}${g === "~2020" ? p.year + " · " : ""}<i>${esc(p.journal)}</i>${p.detail ? ", " + esc(p.detail) : ""}${p.status ? " · " + esc(p.status) : ""}${p.doi ? ` · <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">doi:${esc(p.doi)}</a>` : ""}${sample(p)}</span></div></li>`;
 }).join("");
 
 /* 소식 */
@@ -915,13 +921,11 @@ $("news-list").innerHTML = SITE.news.slice(0, 5).map(n => {
 }).join("");
 const c = SITE.contact;
 
-/* 졸업생 */
+/* 졸업생: 졸업생이 없는 학위(지금은 Ph.D.)는 제목도 나오지 않는다. 명단에 추가하면 자동으로 나온다 */
 const DEGREES = [["Ph.D.", "박사"], ["M.S.", "석사"], ["B.S.", "학사"]];
 $("alumni-list").innerHTML = DEGREES.map(([en, ko]) => {
   const list = SITE.alumni.filter(a => a.degree === en || a.degree === ko);
-  return `<div class="alumni-group"><h3 lang="en">${en}</h3>` + (list.length
-    ? `<div style="overflow-x:auto"><table class="alumni"><thead><tr><th>Name</th><th>Current position</th></tr></thead><tbody>${list.map(a => `<tr><td><b>${esc(a.name)}</b>${sample(a)}</td><td>${esc(a.now)}</td></tr>`).join("")}</tbody></table></div>`
-    : "") + `</div>`;
+  return list.length ? `<div class="alumni-group"><h3 lang="en">${en}</h3><div style="overflow-x:auto"><table class="alumni"><thead><tr><th>Name</th><th>Current position</th></tr></thead><tbody>${list.map(a => `<tr><td><b>${esc(a.name)}</b>${sample(a)}</td><td>${esc(a.now)}</td></tr>`).join("")}</tbody></table></div></div>` : "";
 }).join("");
 
 /* 연락처 */
