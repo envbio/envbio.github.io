@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AEBT Lab homepage</title>
-<meta name="claude:search" content="Homepage for AEBT Lab (Applied Environmental Biotechnology Lab), Department of Environmental Engineering, Incheon National University. A lab website in English with a dark green banner showing digital PCR partitions whose positive wells form a DNA double helix, a virus and a water drop in turn, the lab name set in a serif face, and tabs for Home, Research, Member, Publication, Gallery, Alumni and Contact; each tab opens its own page. The Gallery tab shows lab events with photos, and news items on Home link to them.">
+<meta name="claude:search" content="Homepage for AEBT Lab (Applied Environmental Biotechnology Lab), Department of Environmental Engineering, Incheon National University. A lab website in English with a dark green banner showing digital PCR partitions whose positive wells form a DNA double helix, a virus and a water drop in turn, the lab name set in a serif face, and tabs for Home, Research, Member, Publication, Gallery, Alumni and Contact; each tab opens its own page. The Gallery tab shows lab events with photos. News items on Home link to their gallery entry or paper, and an All news page lists every item.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
@@ -130,6 +130,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* 논문 */
 .pubs li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}
 .pubs li:first-child{border-top:2px solid var(--ink)}
+.pubs li{scroll-margin-top:84px}
+.pubs li.is-target{background:#e2efd6;box-shadow:-14px 0 0 #e2efd6,14px 0 0 #e2efd6}
 .pubs .y{font-weight:800;font-size:18px;color:var(--teal);font-variant-numeric:tabular-nums}
 .pubs .t{font-weight:700;font-size:16.5px;line-height:1.5;display:block;max-width:46em}
 .pubs .m{font-size:14.5px;color:var(--muted);display:block;margin-top:2px}
@@ -179,6 +181,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .news a{color:inherit;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:1.5px}
 .news a:hover{color:var(--teal)}
 .news p{font-size:14.5px;color:var(--muted)}
+#news-all{max-width:860px}
 .home-contact{margin:0;display:grid;grid-template-columns:4.5em minmax(0,1fr);font-size:15px;border-top:2px solid var(--ink)}
 .home-contact dt,.home-contact dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
 .home-contact dt{color:var(--muted)}
@@ -247,13 +250,18 @@ ul,ol{margin:0;padding:0;list-style:none}
 
   <section class="sec" data-page="home"><div class="wrap home-grid">
     <div>
-      <div class="sec-head"><h2 lang="en">News</h2></div>
+      <div class="sec-head"><h2 lang="en">News</h2><a class="more" href="#news" lang="en">All news</a></div>
       <ul class="news" id="news-list"></ul>
     </div>
     <div>
       <div class="sec-head"><h2 lang="en">Contact</h2></div>
       <dl class="home-contact" id="home-contact"></dl>
     </div>
+  </div></section>
+
+  <section class="sec" data-page="news"><div class="wrap">
+    <div class="sec-head"><h2>News</h2></div>
+    <ul class="news" id="news-all"></ul>
   </div></section>
 
   <section class="sec" data-page="home" id="home-gallery-sec" style="padding-top:0"><div class="wrap">
@@ -642,17 +650,20 @@ const SITE = {
     }
   ],
 
-  /* ── 소식 (Home 탭, 위에서 5건까지만 표시) ───────────────────────────────
-     사진과 연결하려면 { gallery: "위 갤러리의 id" } 만 적으면 됩니다.
-     날짜·제목·내용은 갤러리에서 가져오고, 누르면 Gallery 탭의 그 행사로 이동합니다.
-     (date, title, body 를 함께 적으면 적은 내용이 우선합니다.) */
+  /* ── 소식 (News) ─────────────────────────────────────────────────────
+     최신 소식을 맨 위에 적습니다. Home 탭에는 위에서 5건만 나오고,
+     그 아래 소식은 지우지 않아도 됩니다. Home 의 "All news" 를 누르면 전체 목록이 나옵니다.
+     · 사진과 연결: { gallery: "위 갤러리의 id" } 만 적으면 날짜·제목·내용을 갤러리에서 가져오고,
+       누르면 Gallery 탭의 그 행사로 이동합니다. (date, title, body 를 함께 적으면 적은 내용이 우선)
+     · 논문과 연결: paper: "그 논문의 doi" 를 덧붙이면 누를 때 Publication 탭의 그 논문으로 이동합니다.
+       (doi 가 아직 없는 논문은 paper 에 논문 제목을 그대로 적습니다.) */
   news: [
     { gallery: "2026-year-end-dinner" },
     { gallery: "2026-urban-sciences-festival" },
     { gallery: "2026-startup-academy" },
-    { date: "2026.07", title: "New paper in International Biodeterioration & Biodegradation", body: "Digital PCR quantification of potential PHA-accumulating microbial populations in wastewater." },
-    { date: "2026.06", title: "New paper in Food and Environmental Virology", body: "The first wastewater-based surveillance of ToBRFV in Korea." },
-    { date: "2026.04", title: "New paper in Water Environment Research", body: "Chip-based digital PCR for SARS-CoV-2 quantification in endemic wastewater surveillance." }
+    { date: "2026.07", title: "New paper in International Biodeterioration & Biodegradation", body: "Digital PCR quantification of potential PHA-accumulating microbial populations in wastewater.", paper: "10.1016/j.ibiod.2026.106406" },
+    { date: "2026.06", title: "New paper in Food and Environmental Virology", body: "The first wastewater-based surveillance of ToBRFV in Korea.", paper: "10.1007/s12560-026-09702-5" },
+    { date: "2026.04", title: "New paper in Water Environment Research", body: "Chip-based digital PCR for SARS-CoV-2 quantification in endemic wastewater surveillance.", paper: "10.1002/wer.70372" }
   ],
 
   /* ── 연락처 ──────────────────────────────────────────────────────── */
@@ -904,21 +915,31 @@ $("members").innerHTML = SITE.members.map(g => `
   </div></div>`).join("");
 
 /* 논문: 연도 표시는 묶음의 첫 줄에만 */
+/* 소식에서 논문으로 바로 갈 수 있도록 논문마다 이름표(doi, 없으면 제목)를 붙인다 */
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+const pubKey = p => slug(p.doi || p.title);
 const groupOf = p => p.year <= 2020 ? "~2020" : String(p.year);   /* 2020년까지는 한 묶음 */
 let prevGroup = "";
 $("pubs").innerHTML = SITE.publications.map(p => {
   const g = groupOf(p), label = g !== prevGroup ? g : ""; prevGroup = g;
-  return `<li><span class="y">${label}</span><div><span class="t">${esc(p.title)}</span>
+  return `<li id="p-${pubKey(p)}"><span class="y">${label}</span><div><span class="t">${esc(p.title)}</span>
   <span class="m">${p.authors ? esc(p.authors) + " · " : ""}${g === "~2020" ? p.year + " · " : ""}<i>${esc(p.journal)}</i>${p.detail ? ", " + esc(p.detail) : ""}${p.status ? " · " + esc(p.status) : ""}${p.doi ? ` · <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">doi:${esc(p.doi)}</a>` : ""}${sample(p)}</span></div></li>`;
 }).join("");
 
 /* 소식 */
-/* gallery: "id" 가 적힌 소식은 날짜·제목·내용을 갤러리에서 가져오고, 누르면 그 행사로 간다 */
-$("news-list").innerHTML = SITE.news.slice(0, 5).map(n => {
+/* 소식: Home 에는 위에서 5건, "All news" 쪽에는 전부.
+   gallery: "id" 가 적힌 소식은 날짜·제목·내용을 갤러리에서 가져오고 누르면 그 행사로,
+   paper: "doi" 가 적힌 소식은 누르면 Publication 탭의 그 논문으로 간다 */
+const NEWS_ON_HOME = 5;
+const newsItem = n => {
   const g = n.gallery ? GALLERY.find(x => x.id === n.gallery) : null;
+  const pub = n.paper ? SITE.publications.find(p => p.doi === n.paper || p.title === n.paper) : null;
+  const href = g ? `#gallery/${g.id}` : pub ? `#publication/${pubKey(pub)}` : "";
   const date = n.date || (g && g.date) || "", title = n.title || (g && g.title) || "", body = n.body || (g && g.body) || "";
-  return `<li><time>${esc(date)}</time><div><b>${g ? `<a href="#gallery/${esc(g.id)}">${esc(title)}</a>` : esc(title)}</b>${sample(n)}${body ? `<p>${esc(body)}</p>` : ""}</div></li>`;
-}).join("");
+  return `<li><time>${esc(date)}</time><div><b>${href ? `<a href="${esc(href)}">${esc(title)}</a>` : esc(title)}</b>${sample(n)}${body ? `<p>${esc(body)}</p>` : ""}</div></li>`;
+};
+$("news-list").innerHTML = SITE.news.slice(0, NEWS_ON_HOME).map(newsItem).join("");
+$("news-all").innerHTML = SITE.news.map(newsItem).join("");
 const c = SITE.contact;
 
 /* 졸업생: 졸업생이 없는 학위(지금은 Ph.D.)는 제목도 나오지 않는다. 명단에 추가하면 자동으로 나온다 */
@@ -939,15 +960,18 @@ $("copy").textContent = `© ${new Date().getFullYear()} ${SITE.lab.nameEn}, ${SI
 
 /* 메뉴: 누른 탭에 해당하는 페이지만 보여 준다. 주소 끝의 #research 같은 이름으로 페이지를 구분한다. */
 const PAGE_NAMES = [...new Set([...document.querySelectorAll("[data-page]")].map(s => s.dataset.page))];
-/* #gallery/행사id 처럼 빗금 뒤에 이름이 붙으면 Gallery 탭을 열고 그 행사 위치로 내려간다 */
+/* #gallery/행사id, #publication/논문이름표 처럼 빗금 뒤에 이름이 붙으면 그 탭을 열고 해당 위치로 내려간다 */
+const SUB_PREFIX = { gallery: "g-", publication: "p-" };
 function show(hash){
   let [name, sub] = String(hash || "").split("/");
   if (!PAGE_NAMES.includes(name)) { name = "home"; sub = ""; }
   document.querySelectorAll("[data-page]").forEach(s => { s.hidden = s.dataset.page !== name; });
-  document.querySelectorAll(".nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + name));
+  const tab = name === "news" ? "home" : name;   /* 전체 소식은 Home 에 딸린 화면 */
+  document.querySelectorAll(".nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + tab));
   if (name === "home" && typeof drawPlate === "function") drawPlate();
-  const target = name === "gallery" && sub ? document.getElementById("g-" + sub) : null;
-  if (target) target.scrollIntoView({block:"start", behavior:"instant"});
+  document.querySelectorAll(".is-target").forEach(e => e.classList.remove("is-target"));
+  const target = sub && SUB_PREFIX[name] ? document.getElementById(SUB_PREFIX[name] + sub) : null;
+  if (target) { target.classList.add("is-target"); target.scrollIntoView({block:"start", behavior:"instant"}); }
   else window.scrollTo({top:0, behavior:"instant"});
 }
 document.addEventListener("click", e => {
