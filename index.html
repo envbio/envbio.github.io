@@ -358,13 +358,17 @@ const SITE = {
 
   /* ── 연구 분야 (Research 탭) ─────────────────────────────────────────
      icon: virus · vision · energy · wbe · arg · bio · micro · data 중 하나
-     desc 는 설명 문단, points 는 그 아래에 나오는 세부 주제 목록입니다.
+     desc 는 설명 문단들입니다. [ "첫 문단", "둘째 문단" ] 처럼 따옴표로 묶은 문단을 쉼표로 나열합니다.
+     points 는 그 아래에 나오는 세부 주제 목록입니다.
      figures 는 그림 목록입니다. 첫 번째 그림이 크게, 나머지는 작게 나오고 누르면 확대됩니다. */
   research: [
     {
       icon: "virus",
       title: "Environmental omics and wastewater-based molecular diagnosis",
-      desc: "We analyze wastewater at the molecular level. Digital PCR quantifies the RNA of pathogenic viruses and human-specific fecal indicators, and RNA-based assays show which antibiotic resistance genes (ARGs) are actually being expressed. Metagenomic analysis then explores the diversity of microorganisms and viruses in the same samples.",
+      desc: [
+        "Wastewater collects the genetic material shed by an entire community, together with that of the microorganisms living in sewers and treatment plants. We read this mixture at the molecular level to follow infectious diseases, antibiotic resistance, and useful microbial functions across a whole service area from a single sample.",
+        "Digital PCR gives us absolute copy numbers of pathogenic viral RNA and of human fecal indicator viruses, which serve as references for normalizing viral signals. RNA-based assays go beyond the mere presence of antibiotic resistance genes (ARGs) to show which ones are actively transcribed, and the same quantitative approach is applied to functional genes such as those for polyhydroxyalkanoate (PHA) synthesis. Metagenomic sequencing complements these targeted assays by describing the bacterial and viral communities as a whole."
+      ],
       points: [
         "Multiplex detection of pathogenic viruses and fecal indicator viruses in wastewater",
         "RNA-based surveillance of ARG transcripts in regional wastewater",
@@ -385,7 +389,10 @@ const SITE = {
     {
       icon: "vision",
       title: "Vision-AI for environmental forecasting",
-      desc: "We apply deep learning to microscope images to predict sludge bulking in wastewater treatment. Bright-field images of activated sludge are segmented into filamentous bacteria and flocs, and LIVE/DEAD fluorescence images (SYTO 9 and PI) of the same field are overlaid to read, pixel by pixel, whether the filaments are alive.",
+      desc: [
+        "Sludge bulking, caused by the overgrowth of filamentous bacteria, keeps activated sludge from settling and is one of the most persistent operating problems in wastewater treatment. Conventional settling indices respond only after the problem has developed, so we are building image-based tools that can pick up the warning signs earlier.",
+        "Deep learning models segment bright-field microscope images of activated sludge into filaments and flocs, pixel by pixel. LIVE/DEAD fluorescence images (SYTO 9 and PI) of the same field are then overlaid on the segmentation, so that we can measure not only how many filaments are present but also whether they are alive. These morphology and viability measurements become the inputs for predicting sludge bulking."
+      ],
       points: [
         "Sampling, viability staining, and fluorescence imaging of activated sludge",
         "Deep learning-based pixel segmentation of filaments and flocs",
@@ -399,7 +406,10 @@ const SITE = {
     {
       icon: "energy",
       title: "Green energy harvesting materials",
-      desc: "We develop cement-based supercapacitor electrodes built on fungal mycelium networks. The mycelium forms a three-dimensional framework inside the cement, so that a structural material can also store energy.",
+      desc: [
+        "Cement is used in enormous quantities in buildings and roads, yet it serves only as structure. We are exploring whether it can also store electricity, by turning cement into the electrodes of a supercapacitor.",
+        "Our approach builds on fungal mycelium, which grows into a fine, three-dimensional network of filaments. Embedded in cement, this biological network provides the framework of the electrode; two such electrodes, a glass fiber separator, and an electrolyte make up a supercapacitor cell. We culture the mycelium, fabricate mycelium–cement electrode specimens, and evaluate them as energy-storing structural materials."
+      ],
       points: [
         "Fungal mycelium culture",
         "Fabrication of mycelium–cement electrode specimens",
@@ -840,7 +850,7 @@ $("research-list").innerHTML = SITE.research.map(r => {
   const figs = r.figures || [];
   return `<article class="area">
   <div class="area-text">${icon(r.icon)}<h3>${esc(r.title)}</h3>
-  <p class="desc">${esc(r.desc)}</p>
+  ${[].concat(r.desc || []).map(d => `<p class="desc">${esc(d)}</p>`).join("")}
   ${r.points && r.points.length ? `<ul class="points">${r.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
   ${r.tags && r.tags.length ? `<div class="tags">${tags(r.tags)}</div>` : ""}</div>
   <div class="figs" data-group>${figs.length ? figure(figs[0]) : ""}${figs.length > 1 ? `<div class="more">${figs.slice(1).map(figure).join("")}</div>` : ""}</div>
